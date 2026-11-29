@@ -40,6 +40,30 @@ var body=document.getElementById('kfBody');
 var panel=document.getElementById('kfPanel');
 var input=document.getElementById('kfText');
 var chipsBox=document.getElementById('kfChips');
+/* 点击记数：面板里的发卡/下载链接点一下，发一个记数到咱们自己服务器 */
+(function(){
+var SITE=(location.hostname||'').replace(/^www\./,'').split('.')[0];
+function beacon(ev){try{var u='https://www.box226.com/t.gif?e='+encodeURIComponent(ev)+'&s='+SITE;if(window.fetch){fetch(u,{keepalive:true,mode:'no-cors',credentials:'omit'})}else{new Image().src=u}}catch(e){}}
+function evFor(href){
+if(!href) return '';
+if(href.indexOf('shop.yzdj66.com/shop/box226')>=0) return 'faka';
+if(href.indexOf('shop.yzdj66.com/order')>=0) return 'order';
+if(href.indexOf('dn1.live')>=0) return 'dongni';
+if(href.indexOf('13y99.com')>=0) return 'baoyu';
+if(href.indexOf('wz12.xyz')>=0||href.indexOf('wz25.xyz')>=0) return 'wuzei';
+if(href.indexOf('lanzn.com')>=0) return 'chengguo';
+if(href.indexOf('cgsp5.com')>=0) return 'chengguo-watch';
+if(href.indexOf('xhma.club')>=0) return 'xiaohongmao';
+if(href.indexOf('cloudfront.net')>=0) return 'duocai';
+return '';
+}
+panel.addEventListener('click',function(e){
+var a=e.target&&e.target.closest?e.target.closest('a'):null;
+if(!a) return;
+var ev=evFor(a.href||'');
+if(ev) beacon(ev);
+});
+})();
 var opened=false;
 var RELAY='https://dongnilive1.com/kf';
 var SID='s'+Math.random().toString(36).slice(2,12);
