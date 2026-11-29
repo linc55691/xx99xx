@@ -21,7 +21,7 @@ var APPS=[
 {k:['污贼','乌贼','wuzei'], m:function(){return appMsg('污贼','https://www.wz12.xyz/#/?code=180000','180000','备用地址：<a href="https://www.wz25.xyz/#/?code=180000" target="_blank">wz25.xyz</a>');}},
 {k:['橙果','chengguo'], m:function(){return appMsg('橙果TV','https://wwbao.lanzn.com/b01bjfrpmh','226226','里面有安卓和苹果两个安装包；在线看剧不用装：<a href="https://cgsp5.com" target="_blank">cgsp5.com</a>');}},
 {k:['小红帽','xiaohongmao'], m:function(){return appMsg('小红帽','https://xhma.club/96085681','','这个不用邀请码');}},
-{k:['多彩','duocai'], m:function(){return appMsg('多彩','https://dptqna9hq550m.cloudfront.net?parent_icode=923961419','','这个不用邀请码');}}
+{k:['多彩','duocai'], m:function(){return appMsg('多彩','https://d24d30qm0sqixt.cloudfront.net?parent_icode=923961419','','这个不用邀请码');}}
 ];
 function reply(q){
 q=(q||'').toLowerCase();
