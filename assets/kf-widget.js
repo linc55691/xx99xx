@@ -25,7 +25,7 @@ var APPS=[
 ];
 function reply(q){
 q=(q||'').toLowerCase();
-if(/人工|真人|客服|转人工|找人/.test(q)) return '我去叫人工客服，你稍等一下，他一会就回你。也可以直接点这里转人工：<a href="https://t.me/box2262" target="_blank">@box2262</a>';
+if(/人工|真人|客服|转人工|找人/.test(q)) return '我去叫人工客服，你稍等一下，他一会就回你。也可以直接点这里转人工：<a href="https://t.me/ccyy997" target="_blank">@ccyy997</a>';
 for(var i=0;i<APPS.length;i++){ for(var j=0;j<APPS[i].k.length;j++){ if(q.indexOf(APPS[i].k[j].toLowerCase())>=0) return APPS[i].m();}}
 if(/下载|安装包|怎么下|在哪下/.test(q)) return '你要下载哪个应用？直接说名字就行：懂你、鲍鱼、污贼、橙果、小红帽、多彩。';
 if(/买卡|卡密|购买|充值|多少钱|价格|月卡|季卡|年卡|怎么买/.test(q)) return FAKA_BTN+'<br>月卡、季卡、年卡都有，价钱点开就能看到。付完款卡密直接显示出来。';
@@ -34,7 +34,7 @@ if(/安装|怎么装|打不开|闪退|进不去|安装失败/.test(q)) return '�
 if(/邀请码|邀请|码/.test(q)) return '注册时填的邀请码：懂你 226226，鲍鱼 50187039，污贼 180000，橙果 226226。多彩和小红帽不用邀请码。';
 if(/续费|到期|续期|过期/.test(q)) return '没有单独的续期卡，到期了再买一张月卡就行。<br><br>'+FAKA_BTN;
 if(/你好|在吗|^hi$|hello|在不在/.test(q)) return '你好，我是盒子客服。想下载哪个应用，直接说名字就行；买卡、查单也可以问我。';
-return '这个问题我答不上来，我转给人工客服，你稍等一下。也可以直接点这里转人工：<a href="https://t.me/box2262" target="_blank">@box2262</a>';
+return '这个问题我答不上来，我转给人工客服，你稍等一下。也可以直接点这里转人工：<a href="https://t.me/ccyy997" target="_blank">@ccyy997</a>';
 }
 var body=document.getElementById('kfBody');
 var panel=document.getElementById('kfPanel');
