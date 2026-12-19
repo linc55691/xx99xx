@@ -18,7 +18,7 @@ return s;
 var APPS=[
 {k:['懂你','dongni'], m:function(){return appMsg('懂你','https://dn1.live/?promo_code=226226','226226','苹果安卓都能装');}},
 {k:['鲍鱼','baoyu','鲍鱼盒子'], m:function(){return appMsg('鲍鱼','https://218.29.188.39:3306/#/?&uid=50187039','50187039','');}},
-{k:['污贼','乌贼','wuzei'], m:function(){return appMsg('污贼','https://www.wz12.xyz/#/?code=180000','180000','备用地址：<a href="https://www.wz25.xyz/#/?code=180000" target="_blank">wz25.xyz</a>');}},
+{k:['污贼','乌贼','wuzei'], m:function(){return appMsg('污贼','https://114.26.167.234:3306/#/?code=180000','180000','备用地址：<a href="https://www.wz25.xyz/#/?code=180000" target="_blank">wz25.xyz</a>');}},
 {k:['橙果','chengguo'], m:function(){return appMsg('橙果TV','https://wwbao.lanzn.com/b01bjfrpmh','226226','里面有安卓和苹果两个安装包；在线看剧不用装：<a href="https://cgsp5.com" target="_blank">cgsp5.com</a>');}},
 {k:['小红帽','xiaohongmao'], m:function(){return appMsg('小红帽','https://xhma.club/96085681','','这个不用邀请码');}},
 {k:['多彩','duocai'], m:function(){return appMsg('多彩','https://d34yu6bc8ra1ek.cloudfront.net?parent_icode=923961419','','这个不用邀请码');}}
@@ -50,7 +50,7 @@ if(href.indexOf('shop.yzdj66.com/shop/box226')>=0) return 'faka';
 if(href.indexOf('shop.yzdj66.com/order')>=0) return 'order';
 if(href.indexOf('dn1.live')>=0) return 'dongni';
 if(href.indexOf('218.29.188.39:3306')>=0) return 'baoyu';
-if(href.indexOf('wz12.xyz')>=0||href.indexOf('wz25.xyz')>=0) return 'wuzei';
+if(href.indexOf('114.26.167.234:3306')>=0||href.indexOf('114.26.167.234')>=0||href.indexOf('wz25.xyz')>=0) return 'wuzei';
 if(href.indexOf('lanzn.com')>=0) return 'chengguo';
 if(href.indexOf('cgsp5.com')>=0) return 'chengguo-watch';
 if(href.indexOf('xhma.club')>=0) return 'xiaohongmao';
