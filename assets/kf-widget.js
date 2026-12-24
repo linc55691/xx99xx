@@ -5,9 +5,9 @@ st.textContent=".kf-btn{position:fixed;right:14px;top:50%;z-index:9999;width:62p
 document.head.appendChild(st);
 document.body.insertAdjacentHTML('beforeend',"\n<div class=\"kf-wrap\"><button class=\"kf-btn\" id=\"kfBtn\" aria-label=\"在线客服\"><span class=\"kf-dot\"></span><img src=\"/assets/kf-avatar.jpg\" alt=\"在线客服\"></button><div class=\"kf-label\">在线客服</div></div>\n<div class=\"kf-panel\" id=\"kfPanel\">\n<div class=\"kf-head\">\n<div><div class=\"kf-title\">\u5728\u7ebf\u5ba2\u670d</div><div class=\"kf-sub\">\u81ea\u52a8\u56de\u590d \u00b7 \u7b54\u4e0d\u4e0a\u6765\u8f6c\u4eba\u5de5</div></div>\n<button class=\"kf-x\" id=\"kfClose\" aria-label=\"\u5173\u95ed\">\u00d7</button>\n</div>\n<div class=\"kf-body\" id=\"kfBody\"></div>\n<div class=\"kf-chips\" id=\"kfChips\"></div>\n<div class=\"kf-input\">\n<input id=\"kfText\" type=\"text\" placeholder=\"\u8f93\u5165\u95ee\u9898\uff0c\u6bd4\u5982\uff1a\u61c2\u4f60\u4e0b\u8f7d\" autocomplete=\"off\">\n<button id=\"kfSend\">\u53d1\u9001</button>\n</div>\n</div>\n");
 (function(){
-var SHOP='https://shop.yzdj66.com/shop/box226';
-var FAKA_BTN='<a href="'+SHOP+'" target="_blank" style="display:inline-block;background:linear-gradient(135deg,#ff7a18,#ff3d00);color:#fff;font-weight:700;padding:8px 18px;border-radius:999px;text-decoration:none;">👉 24小时自助发卡</a>';
-var ORDER='https://shop.yzdj66.com/order';
+var SHOP='https://t.me/ccyy997';
+var FAKA_BTN='<a data-track="faka" href="'+SHOP+'" target="_blank" style="display:inline-block;background:linear-gradient(135deg,#ff7a18,#ff3d00);color:#fff;font-weight:700;padding:8px 18px;border-radius:999px;text-decoration:none;">👉 请联系客服购买</a>';
+var ORDER='https://t.me/ccyy997';
 function appMsg(name, dl, code, extra){
 var s=name+'下载地址：<br><a href="'+dl+'" target="_blank">'+dl+'</a>';
 if(code){ s+='<br>注册邀请码：'+code+'（复制这个填进去）';}
@@ -28,8 +28,8 @@ q=(q||'').toLowerCase();
 if(/人工|真人|客服|转人工|找人/.test(q)) return '我去叫人工客服，你稍等一下，他一会就回你。也可以直接点这里转人工：<a href="https://t.me/ccyy997" target="_blank">@ccyy997</a>';
 for(var i=0;i<APPS.length;i++){ for(var j=0;j<APPS[i].k.length;j++){ if(q.indexOf(APPS[i].k[j].toLowerCase())>=0) return APPS[i].m();}}
 if(/下载|安装包|怎么下|在哪下/.test(q)) return '你要下载哪个应用？直接说名字就行：懂你、鲍鱼、污贼、橙果、小红帽、多彩。';
-if(/买卡|卡密|购买|充值|多少钱|价格|月卡|季卡|年卡|怎么买/.test(q)) return FAKA_BTN+'<br>月卡、季卡、年卡都有，价钱点开就能看到。付完款卡密直接显示出来。';
-if(/查单|订单|查订单|找不到卡|付了款|没收到|付款/.test(q)) return '查单点这里：<a href="'+ORDER+'" target="_blank" style="color:#1d69d8">订单查询</a>，输入下单时留的联系方式，就能查到卡密。查不到就说一声，我转人工。';
+if(/买卡|卡密|购买|充值|多少钱|价格|月卡|季卡|年卡|怎么买/.test(q)) return FAKA_BTN+'<br>月卡、季卡、年卡都有，请联系客服购买，客服会发卡给你。';
+if(/查单|订单|查订单|找不到卡|付了款|没收到|付款/.test(q)) return '查单请联系客服：<a data-track="order" href="'+ORDER+'" target="_blank" style="color:#1d69d8">@ccyy997</a>，把下单时留的联系方式发给客服，就能查到卡密。';
 if(/安装|怎么装|打不开|闪退|进不去|安装失败/.test(q)) return '先点下载地址把安装包装好，打开注册填邀请码。安卓装不上，先在手机设置里允许安装未知应用；苹果按提示装描述文件。还不行就说一声，我转人工。';
 if(/邀请码|邀请|码/.test(q)) return '注册时填的邀请码：懂你 226226，鲍鱼 50187039，污贼 180000，橙果 226226。多彩和小红帽不用邀请码。';
 if(/续费|到期|续期|过期/.test(q)) return '没有单独的续期卡，到期了再买一张月卡就行。<br><br>'+FAKA_BTN;
@@ -44,10 +44,10 @@ var chipsBox=document.getElementById('kfChips');
 (function(){
 var SITE=(location.hostname||'').replace(/^www\./,'').split('.')[0];
 function beacon(ev){try{var u='https://www.box226.com/t.gif?e='+encodeURIComponent(ev)+'&s='+SITE;if(window.fetch){fetch(u,{keepalive:true,mode:'no-cors',credentials:'omit'})}else{new Image().src=u}}catch(e){}}
-function evFor(href){
+function evFor(href,a){
 if(!href) return '';
-if(href.indexOf('shop.yzdj66.com/shop/box226')>=0) return 'faka';
-if(href.indexOf('shop.yzdj66.com/order')>=0) return 'order';
+if(a&&a.getAttribute&&a.getAttribute('data-track')==='faka') return 'faka';
+if(a&&a.getAttribute&&a.getAttribute('data-track')==='order') return 'order';
 if(href.indexOf('dn1.live')>=0) return 'dongni';
 if(href.indexOf('218.29.188.39:3306')>=0) return 'baoyu';
 if(href.indexOf('114.26.167.234:3306')>=0||href.indexOf('114.26.167.234')>=0||href.indexOf('wz25.xyz')>=0) return 'wuzei';
@@ -60,7 +60,7 @@ return '';
 panel.addEventListener('click',function(e){
 var a=e.target&&e.target.closest?e.target.closest('a'):null;
 if(!a) return;
-var ev=evFor(a.href||'');
+var ev=evFor(a.href||'',a);
 if(ev) beacon(ev);
 });
 })();
